@@ -1,0 +1,175 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import confetti from "canvas-confetti";
+
+export default function App() {
+  const [page, setPage] = useState(1);
+  const [noStyle, setNoStyle] = useState({});
+
+  const moveNoButton = () => {
+    const top = Math.random() * 250;
+    const left = Math.random() * 250;
+    setNoStyle({
+      position: "absolute",
+      top: `${top}px`,
+      left: `${left}px`,
+    });
+  };
+
+  const handleYes = () => {
+    confetti({
+      particleCount: 300,
+      spread: 140,
+      origin: { y: 0.6 },
+    });
+    setPage(4);
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-100 via-rose-200 to-pink-300 p-6 relative overflow-hidden">
+
+      {page === 1 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5 }}
+          className="text-center bg-white/80 backdrop-blur-md p-10 rounded-3xl shadow-2xl max-w-xl"
+        >
+          <motion.h1
+            initial={{ y: -40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="text-4xl md:text-5xl font-bold text-rose-600 mb-6"
+          >
+            Hey Akeelah 💕
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+            className="text-lg text-gray-700 mb-8"
+          >
+            There’s something from my heart that I’ve been wanting to ask you...
+          </motion.p>
+
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setPage(2)}
+            className="bg-rose-500 text-white px-8 py-3 rounded-2xl text-lg shadow-lg"
+          >
+            Click to Begin ❤️
+          </motion.button>
+        </motion.div>
+      )}
+
+      {page === 2 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="bg-white p-12 rounded-3xl shadow-2xl max-w-2xl"
+        >
+          <div className="font-serif text-gray-800 text-lg md:text-xl leading-loose space-y-6">
+
+            <p className="font-bold text-justify">
+              I still remember the day we met at NYSC camp like it was yesterday.
+              Amongst the sea of new faces, you stood out to me not just because
+              you are beautiful, but because you felt like home.
+            </p>
+
+            <p className="font-bold text-justify">
+              After that first day, something in my heart told me we were meant
+              to find each other. I had never been so sure about anyone before.
+              And when you reached out first, I knew it wasn’t coincidence — it
+              was destiny.
+            </p>
+
+            <p className="font-bold text-justify">
+              Those NYSC days were filled with laughter, emotions, and the
+              beginning of something truly special. Even when I wasn’t perfect,
+              your patience and love showed me what real connection looks like.
+            </p>
+
+            <p className="text-rose-600 font-extrabold text-xl md:text-2xl text-center mt-6">
+              Being your Valentine would mean the world to me.
+            </p>
+
+          </div>
+
+          <div className="text-center mt-10">
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setPage(3)}
+              className="bg-rose-500 text-white px-8 py-3 rounded-2xl shadow-lg"
+            >
+              Continue 💌
+            </motion.button>
+          </div>
+        </motion.div>
+      )}
+
+      {page === 3 && (
+        <div className="bg-white p-10 rounded-3xl shadow-2xl text-center relative w-full max-w-xl h-[420px] overflow-hidden">
+
+          <motion.h2
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 120 }}
+            className="text-2xl md:text-3xl font-bold text-rose-600 mb-10"
+          >
+            Will you be my Valentine Akeelah? 💖
+          </motion.h2>
+
+          <div className="flex justify-center gap-6 relative h-40">
+
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              onClick={handleYes}
+              className="bg-green-500 text-white px-6 py-3 rounded-2xl shadow-lg"
+            >
+              Yes 💕
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              onClick={() =>
+                alert("Maybe? I think your heart already knows the answer 😏❤️")
+              }
+              className="bg-yellow-400 text-white px-6 py-3 rounded-2xl shadow-lg"
+            >
+              Maybe 😉
+            </motion.button>
+
+            <motion.button
+              onMouseEnter={moveNoButton}
+              style={noStyle}
+              className="bg-red-500 text-white px-6 py-3 rounded-2xl shadow-lg"
+            >
+              No 😅
+            </motion.button>
+
+          </div>
+        </div>
+      )}
+
+      {page === 4 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="bg-white p-10 rounded-3xl shadow-2xl text-center max-w-xl"
+        >
+          <motion.h2
+            animate={{ y: [0, -10, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5 }}
+            className="text-2xl md:text-3xl font-bold text-rose-600 mb-6"
+          >
+            This is just the beginning of our love story ❤️
+          </motion.h2>
+        </motion.div>
+      )}
+
+    </div>
+  );
+}
